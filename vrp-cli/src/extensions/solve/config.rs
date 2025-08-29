@@ -24,7 +24,7 @@ use vrp_core::solver::search::*;
 use vrp_core::solver::*;
 
 /// An algorithm configuration.
-#[derive(Clone, Default, Deserialize, Debug)]
+#[derive(Clone, Default, Deserialize, Debug, schemars::JsonSchema)]
 pub struct Config {
     /// Specifies evolution configuration.
     pub evolution: Option<EvolutionConfig>,
@@ -41,14 +41,14 @@ pub struct Config {
 }
 
 /// An evolution configuration.
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EvolutionConfig {
     pub initial: Option<InitialConfig>,
     pub population: Option<PopulationType>,
 }
 
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(tag = "type")]
 #[serde(rename_all = "camelCase")]
 pub enum PopulationType {
@@ -93,14 +93,14 @@ pub enum PopulationType {
 }
 
 /// An initial solution configuration.
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 pub struct InitialConfig {
     pub method: RecreateMethod,
     pub alternatives: InitialAlternativesConfig,
 }
 
 /// An initial solution alternatives configuration.
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct InitialAlternativesConfig {
     pub methods: Vec<RecreateMethod>,
@@ -109,7 +109,7 @@ pub struct InitialAlternativesConfig {
 }
 
 /// A selection operator configuration.
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(tag = "type")]
 #[serde(rename_all = "camelCase")]
 pub enum SelectionType {
@@ -121,7 +121,7 @@ pub enum SelectionType {
 }
 
 /// A hyper heuristic configuration.
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(tag = "type")]
 pub enum HyperType {
     /// A hyper heuristic which selects one operator from the list based on its predefined probability.
@@ -138,7 +138,7 @@ pub enum HyperType {
 }
 
 /// A operator configuration.
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(tag = "type")]
 pub enum SearchOperatorType {
     /// A metaheuristic which splits problem into smaller and solves them independently.
@@ -177,7 +177,7 @@ pub enum SearchOperatorType {
 }
 
 /// A operator probability type
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(untagged)]
 pub enum OperatorProbabilityType {
     /// A scalar probability based type.
@@ -196,7 +196,7 @@ pub enum OperatorProbabilityType {
 }
 
 /// A context condition for `MutationProbabilityType`.
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 pub struct ContextThreshold {
     /// Min amount of jobs in individual.
     pub jobs: usize,
@@ -205,7 +205,7 @@ pub struct ContextThreshold {
 }
 
 /// A selection phase filter for `MutationProbabilityType`.
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(tag = "type")]
 pub enum ContextPhase {
     /// Initial selection phase.
@@ -231,7 +231,7 @@ pub enum ContextPhase {
 }
 
 /// A ruin method configuration.
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 pub struct RuinGroupConfig {
     /// Ruin methods.
     methods: Vec<RuinMethod>,
@@ -240,7 +240,7 @@ pub struct RuinGroupConfig {
 }
 
 /// Specifies ruin methods with their probability weight and specific parameters.
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(tag = "type")]
 pub enum RuinMethod {
     /// Adjusted string removal method.
@@ -270,7 +270,7 @@ pub enum RuinMethod {
 }
 
 /// Specifies recreate methods with their probability weight and specific parameters.
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(tag = "type")]
 pub enum RecreateMethod {
     /// Cheapest insertion method.
@@ -306,7 +306,7 @@ pub enum RecreateMethod {
 }
 
 /// A local search configuration.
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(tag = "type")]
 pub enum LocalOperatorType {
     #[serde(rename(deserialize = "swap-star"))]
@@ -325,14 +325,14 @@ pub enum LocalOperatorType {
     Sequence { weight: usize },
 }
 
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 pub struct NoiseConfig {
     probability: Float,
     min: Float,
     max: Float,
 }
 
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct TerminationConfig {
     pub max_time: Option<usize>,
@@ -340,7 +340,7 @@ pub struct TerminationConfig {
     pub variation: Option<VariationConfig>,
 }
 
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct VariationConfig {
     interval_type: String,
@@ -350,13 +350,13 @@ pub struct VariationConfig {
 }
 
 /// A telemetry config.
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 pub struct TelemetryConfig {
     progress: Option<ProgressConfig>,
     metrics: Option<MetricsConfig>,
 }
 
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ProgressConfig {
     /// Specifies whether logging is enabled. Default is false.
@@ -367,7 +367,7 @@ pub struct ProgressConfig {
     log_population: Option<usize>,
 }
 
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct MetricsConfig {
     /// Specifies whether metrics collection is enabled. Default is false.
@@ -377,7 +377,7 @@ pub struct MetricsConfig {
 }
 
 /// An environment specific configuration.
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EnvironmentConfig {
     /// Specifies a data parallelism configuration.
@@ -391,7 +391,7 @@ pub struct EnvironmentConfig {
 }
 
 /// Data parallelism configuration.
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ParallelismConfig {
     /// Number of thread pools.
@@ -401,7 +401,7 @@ pub struct ParallelismConfig {
 }
 
 /// Global logging configuration.
-#[derive(Clone, Deserialize, Debug)]
+#[derive(Clone, Deserialize, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct LoggingConfig {
     /// Specifies whether logging is enabled. Default is false.
@@ -410,20 +410,20 @@ pub struct LoggingConfig {
     prefix: Option<String>,
 }
 
-#[derive(Clone, Deserialize, Debug, Eq, PartialEq)]
+#[derive(Clone, Deserialize, Debug, Eq, PartialEq, schemars::JsonSchema)]
 pub struct MinMaxConfig {
     pub min: usize,
     pub max: usize,
 }
 
-#[derive(Clone, Deserialize, Debug, Eq, PartialEq)]
+#[derive(Clone, Deserialize, Debug, Eq, PartialEq, schemars::JsonSchema)]
 pub struct NameWeight {
     pub name: String,
     pub weight: usize,
 }
 
 /// Specifies output configuration.
-#[derive(Clone, Deserialize, Debug, Eq, PartialEq)]
+#[derive(Clone, Deserialize, Debug, Eq, PartialEq, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct OutputConfig {
     /// True if the solution, serialized as geojson features, should be included in solution.extras.

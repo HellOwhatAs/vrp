@@ -343,7 +343,8 @@ mod py_interop {
     use pyo3::prelude::*;
     use std::io::BufReader;
     use vrp_pragmatic::format::CoordIndex;
-    use vrp_pragmatic::format::problem::{deserialize_matrix, deserialize_problem};
+    use vrp_pragmatic::format::problem::{Matrix, deserialize_matrix, deserialize_problem};
+    use vrp_pragmatic::format::solution::Solution;
 
     // TODO avoid duplications between 3 interop approaches
 
@@ -405,11 +406,35 @@ mod py_interop {
             .map_err(|err| PyOSError::new_err(err.to_string()))
     }
 
+    /// JSON schemas for the solver
+    #[pyfunction]
+    fn get_json_schemas() -> PyResult<std::collections::HashMap<&'static str, String>> {
+        use schemars::{Schema, schema_for};
+        let map = std::collections::HashMap::<&'static str, Schema>::from_iter(
+            [
+                ("config", schema_for!(Config)),
+                ("problem", schema_for!(Problem)),
+                ("matrix", schema_for!(Matrix)),
+                ("solution", schema_for!(Solution)),
+            ]
+            .into_iter(),
+        );
+
+        Ok(map
+            .into_iter()
+            .map(|(k, v)| {
+                let json = serde_json::to_string_pretty(&v).unwrap();
+                (k, json)
+            })
+            .collect())
+    }
+
     #[pymodule]
     fn vrp_cli(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m.add_function(wrap_pyfunction!(convert_to_pragmatic, m)?)?;
         m.add_function(wrap_pyfunction!(get_routing_locations, m)?)?;
         m.add_function(wrap_pyfunction!(solve_pragmatic, m)?)?;
+        m.add_function(wrap_pyfunction!(get_json_schemas, m)?)?;
         Ok(())
     }
 }

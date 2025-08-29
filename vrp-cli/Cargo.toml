@@ -28,6 +28,7 @@ vrp-scientific = { workspace = true, optional = true}
 vrp-pragmatic.workspace = true
 
 serde.workspace = true
+schemars.workspace = true
 serde_json.workspace = true
 
 csv = { version = "1.3.1", optional = true }
