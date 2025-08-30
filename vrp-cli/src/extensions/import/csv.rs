@@ -17,7 +17,7 @@ mod actual {
     use vrp_pragmatic::format::problem::*;
     use vrp_pragmatic::format::{FormatError, Location};
 
-    #[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
     #[serde(rename_all = "UPPERCASE")]
     struct CsvJob {
         id: String,
@@ -29,7 +29,7 @@ mod actual {
         tw_end: Option<String>,
     }
 
-    #[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
     #[serde(rename_all = "UPPERCASE")]
     struct CsvVehicle {
         id: String,

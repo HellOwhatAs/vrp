@@ -13,7 +13,7 @@ use vrp_core::models::problem::Job;
 use vrp_core::prelude::*;
 
 /// Represents geometry of the feature.
-#[derive(Clone, Debug, Deserialize, Serialize)]
+#[derive(Clone, Debug, Deserialize, Serialize, schemars::JsonSchema)]
 #[serde(tag = "type")]
 pub enum Geometry {
     /// A point.
@@ -29,7 +29,7 @@ pub enum Geometry {
 }
 
 /// Represents geo json feature.
-#[derive(Clone, Debug, Deserialize, Serialize)]
+#[derive(Clone, Debug, Deserialize, Serialize, schemars::JsonSchema)]
 #[serde(tag = "type")]
 pub struct Feature {
     /// Feature properties.
@@ -39,7 +39,7 @@ pub struct Feature {
 }
 
 /// Represents a feature collection.
-#[derive(Clone, Debug, Deserialize, Serialize, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Serialize, Eq, PartialEq, schemars::JsonSchema)]
 #[serde(tag = "type")]
 pub struct FeatureCollection {
     /// List of features.
