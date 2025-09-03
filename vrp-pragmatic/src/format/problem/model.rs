@@ -11,7 +11,7 @@ use vrp_core::prelude::Float;
 // region Plan
 
 /// Relation type.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub enum RelationType {
     /// Relation type which locks jobs to specific vehicle in any order.
@@ -23,7 +23,7 @@ pub enum RelationType {
 }
 
 /// Relation is the way to lock specific jobs to specific vehicles.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Relation {
     /// Relation type.
@@ -39,7 +39,7 @@ pub struct Relation {
 }
 
 /// A job skills limitation for a vehicle.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct JobSkills {
     /// Vehicle should have all of these skills defined.
@@ -54,7 +54,7 @@ pub struct JobSkills {
 }
 
 /// Specifies a place for sub job.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 pub struct JobPlace {
     /// A job place location.
     pub location: Location,
@@ -70,7 +70,7 @@ pub struct JobPlace {
 }
 
 /// Specifies a job task.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 pub struct JobTask {
     /// A list of possible places where given task can be performed.
     pub places: Vec<JobPlace>,
@@ -86,7 +86,7 @@ pub struct JobTask {
 /// which follows these rules:
 /// * all of them should be completed or none of them.
 /// * all pickups must be completed before any of deliveries.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 pub struct Job {
     /// A job id.
     pub id: String,
@@ -127,7 +127,7 @@ pub struct Job {
 // region Clustering
 
 /// Specifies clustering algorithm.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(tag = "type")]
 pub enum Clustering {
     /// Vicinity clustering.
@@ -148,7 +148,7 @@ pub enum Clustering {
 }
 
 /// Defines a various thresholds to control cluster size.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct VicinityThresholdPolicy {
     /// Moving duration limit.
@@ -164,7 +164,7 @@ pub struct VicinityThresholdPolicy {
 }
 
 /// Specifies cluster visiting policy.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub enum VicinityVisitPolicy {
     /// It is required to return to the first job's location (cluster center) before visiting a next job.
@@ -175,7 +175,7 @@ pub enum VicinityVisitPolicy {
 }
 
 /// Specifies service time policy.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(tag = "type")]
 pub enum VicinityServingPolicy {
     /// Keep original service time.
@@ -203,7 +203,7 @@ pub enum VicinityServingPolicy {
 }
 
 /// Specifies filtering policy for vicinity clustering.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct VicinityFilteringPolicy {
     /// Ids of the jobs which cannot be used within clustering.
@@ -213,7 +213,7 @@ pub struct VicinityFilteringPolicy {
 // endregion
 
 /// A plan specifies work which has to be done.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 pub struct Plan {
     /// List of jobs.
     pub jobs: Vec<Job>,
@@ -232,7 +232,7 @@ pub struct Plan {
 // region Fleet
 
 /// Specifies vehicle costs.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 pub struct VehicleCosts {
     /// Fixed is cost of vehicle usage per tour.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -246,7 +246,7 @@ pub struct VehicleCosts {
 }
 
 /// Specifies vehicle shift start.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 pub struct ShiftStart {
     /// Earliest possible departure date time in RFC3339 format.
     pub earliest: String,
@@ -262,7 +262,7 @@ pub struct ShiftStart {
 }
 
 /// Specifies vehicle shift end.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 pub struct ShiftEnd {
     /// Earliest possible arrival date time in RFC3339 format.
     /// At the moment, not supported, reserved for future.
@@ -277,7 +277,7 @@ pub struct ShiftEnd {
 }
 
 /// Specifies vehicle shift.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 pub struct VehicleShift {
     /// Vehicle shift start.
     pub start: ShiftStart,
@@ -301,7 +301,7 @@ pub struct VehicleShift {
 }
 
 /// Specifies a place where vehicle can load or unload cargo.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct VehicleReload {
     /// A place location.
@@ -324,7 +324,7 @@ pub struct VehicleReload {
 }
 
 /// Specifies vehicle recharge stations data.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct VehicleRecharges {
     /// Maximum traveled distance before recharge station has to be visited.
@@ -338,7 +338,7 @@ pub struct VehicleRecharges {
 pub type VehicleRechargeStation = JobPlace;
 
 /// Vehicle limits.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct VehicleLimits {
     /// Max traveling distance per shift/tour.
@@ -359,7 +359,7 @@ pub struct VehicleLimits {
 }
 
 /// Vehicle optional break time variant.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(untagged)]
 pub enum VehicleOptionalBreakTime {
     /// Break time is defined by a time window with time specified in RFC3339 format.
@@ -369,7 +369,7 @@ pub enum VehicleOptionalBreakTime {
 }
 
 /// Vehicle required break time variant.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(untagged)]
 pub enum VehicleRequiredBreakTime {
     /// Break time is defined by exact time in RFC3339 format.
@@ -391,7 +391,7 @@ pub enum VehicleRequiredBreakTime {
 }
 
 /// Vehicle break place.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 pub struct VehicleOptionalBreakPlace {
     /// Break duration.
     pub duration: Float,
@@ -404,7 +404,7 @@ pub struct VehicleOptionalBreakPlace {
 }
 
 /// Vehicle break policy.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(rename_all = "kebab-case")]
 pub enum VehicleOptionalBreakPolicy {
     /// Allows to skip break if actual tour schedule doesn't intersect with vehicle time window.
@@ -414,7 +414,7 @@ pub enum VehicleOptionalBreakPolicy {
 }
 
 /// Specifies a vehicle break.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(untagged)]
 pub enum VehicleBreak {
     /// An optional break which is more flexible, but might be not assigned.
@@ -437,7 +437,7 @@ pub enum VehicleBreak {
 }
 
 /// Specifies a vehicle type.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct VehicleType {
     /// Vehicle type id.
@@ -468,7 +468,7 @@ pub struct VehicleType {
 }
 
 /// Specifies a vehicle profile.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 pub struct VehicleProfile {
     /// Routing matrix profile name.
     pub matrix: String,
@@ -480,7 +480,7 @@ pub struct VehicleProfile {
 }
 
 /// Specifies routing matrix profile.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 pub struct MatrixProfile {
     /// Profile name.
     pub name: String,
@@ -492,7 +492,7 @@ pub struct MatrixProfile {
 }
 
 /// Specifies vehicle resource type.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(tag = "type")]
 pub enum VehicleResource {
     /// A shared reload resource.
@@ -506,7 +506,7 @@ pub enum VehicleResource {
 }
 
 /// Specifies fleet.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 pub struct Fleet {
     /// Vehicle types.
     pub vehicles: Vec<VehicleType>,
@@ -524,7 +524,7 @@ pub struct Fleet {
 // region Objective
 
 /// Specifies objective function types.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(tag = "type", rename_all = "kebab-case")]
 pub enum Objective {
     /// An objective to minimize total cost as a linear combination of total time and distance.
@@ -595,7 +595,7 @@ pub enum Objective {
 
 /// An mupltiple objective strategy type specifies how competitive objective functions are compared
 /// among each other.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(tag = "name", rename_all = "kebab-case")]
 pub enum MultiStrategy {
     /// A sum type simply sums all objective values together.
@@ -613,7 +613,7 @@ pub enum MultiStrategy {
 // region Common
 
 /// A VRP problem definition.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 pub struct Problem {
     /// Problem plan: customers to serve.
     pub plan: Plan,
@@ -627,7 +627,7 @@ pub struct Problem {
 }
 
 /// A routing matrix.
-#[derive(Clone, Deserialize, Debug, Serialize)]
+#[derive(Clone, Deserialize, Debug, Serialize, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Matrix {
     /// A name of profile.

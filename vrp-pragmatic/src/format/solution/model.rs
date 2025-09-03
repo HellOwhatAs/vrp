@@ -9,7 +9,7 @@ use vrp_core::models::solution::CommuteInfo as DomainCommuteInfo;
 use vrp_core::prelude::Float;
 
 /// Timing statistic.
-#[derive(Clone, Default, Deserialize, Serialize, PartialEq, Eq, Debug)]
+#[derive(Clone, Default, Deserialize, Serialize, PartialEq, Eq, Debug, schemars::JsonSchema)]
 pub struct Timing {
     /// Driving time.
     pub driving: i64,
@@ -29,7 +29,7 @@ pub struct Timing {
 }
 
 /// Represents statistic.
-#[derive(Clone, Deserialize, Default, Serialize, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Default, Serialize, PartialEq, Debug, schemars::JsonSchema)]
 pub struct Statistic {
     /// Total cost.
     pub cost: Float,
@@ -42,7 +42,7 @@ pub struct Statistic {
 }
 
 /// Represents a schedule.
-#[derive(Clone, Deserialize, Serialize, Eq, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, Eq, PartialEq, Debug, schemars::JsonSchema)]
 pub struct Schedule {
     /// Arrival time specified in RFC3339 format.
     pub arrival: String,
@@ -51,7 +51,7 @@ pub struct Schedule {
 }
 
 /// Represents time interval.
-#[derive(Clone, Deserialize, Serialize, Eq, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, Eq, PartialEq, Debug, schemars::JsonSchema)]
 pub struct Interval {
     /// Start time specified in RFC3339 format.
     pub start: String,
@@ -60,7 +60,7 @@ pub struct Interval {
 }
 
 /// Stores information about commuting to perform activity.
-#[derive(Clone, Deserialize, Serialize, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, PartialEq, Debug, schemars::JsonSchema)]
 pub struct Commute {
     /// Commuting to the activity place.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -71,7 +71,7 @@ pub struct Commute {
 }
 
 /// Stores information about commuting information in one direction.
-#[derive(Clone, Deserialize, Serialize, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, PartialEq, Debug, schemars::JsonSchema)]
 pub struct CommuteInfo {
     /// Commute location.
     pub location: Location,
@@ -82,7 +82,7 @@ pub struct CommuteInfo {
 }
 
 /// An activity is unit of work performed at some place.
-#[derive(Clone, Deserialize, Serialize, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, PartialEq, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Activity {
     /// Job id.
@@ -105,7 +105,7 @@ pub struct Activity {
 }
 
 /// A stop is a place where vehicle is supposed to do some work.
-#[derive(Clone, Deserialize, Serialize, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, PartialEq, Debug, schemars::JsonSchema)]
 #[serde(untagged)]
 pub enum Stop {
     /// A point stop is a stop where vehicle is supposed to be parked and do some work.
@@ -189,7 +189,7 @@ impl Stop {
 }
 
 /// A transit stop specifies some transit place to stay without concrete location.
-#[derive(Clone, Deserialize, Serialize, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, PartialEq, Debug, schemars::JsonSchema)]
 pub struct TransitStop {
     /// Stop schedule.
     pub time: Schedule,
@@ -200,7 +200,7 @@ pub struct TransitStop {
 }
 
 /// A point stop is a stop where vehicle is supposed to be parked and do some work.
-#[derive(Clone, Deserialize, Serialize, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, PartialEq, Debug, schemars::JsonSchema)]
 pub struct PointStop {
     /// Stop location. When omitted vehicle can stop anywhere.
     pub location: Location,
@@ -218,7 +218,7 @@ pub struct PointStop {
 }
 
 /// A tour is list of stops with their activities performed by specific vehicle.
-#[derive(Clone, Deserialize, Serialize, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, PartialEq, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Tour {
     /// Vehicle id.
@@ -235,7 +235,7 @@ pub struct Tour {
 }
 
 /// Unassigned job reason.
-#[derive(Clone, Deserialize, Serialize, Eq, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, Eq, PartialEq, Debug, schemars::JsonSchema)]
 pub struct UnassignedJobReason {
     /// A reason code.
     pub code: String,
@@ -247,7 +247,7 @@ pub struct UnassignedJobReason {
 }
 
 /// Unassigned job details.
-#[derive(Clone, Deserialize, Serialize, Eq, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, Eq, PartialEq, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct UnassignedJobDetail {
     /// Vehicle id.
@@ -257,7 +257,7 @@ pub struct UnassignedJobDetail {
 }
 
 /// Unassigned job.
-#[derive(Clone, Deserialize, Serialize, Eq, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, Eq, PartialEq, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct UnassignedJob {
     /// Job id.
@@ -267,7 +267,7 @@ pub struct UnassignedJob {
 }
 
 /// Specifies a type of violation.
-#[derive(Clone, Deserialize, Serialize, Eq, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, Eq, PartialEq, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 #[serde(tag = "type")]
 pub enum Violation {
@@ -282,7 +282,7 @@ pub enum Violation {
 }
 
 /// Encapsulates different measurements regarding algorithm evaluation.
-#[derive(Clone, Deserialize, Serialize, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, PartialEq, Debug, schemars::JsonSchema)]
 pub struct Metrics {
     /// Total algorithm duration.
     pub duration: usize,
@@ -295,7 +295,7 @@ pub struct Metrics {
 }
 
 /// Represents information about generation.
-#[derive(Clone, Deserialize, Serialize, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, PartialEq, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Generation {
     /// Generation sequence number.
@@ -313,7 +313,7 @@ pub struct Generation {
 }
 
 /// Keeps essential information about particular individual in population.
-#[derive(Clone, Deserialize, Serialize, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, PartialEq, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Individual {
     /// Solution cost difference from best individual.
@@ -323,7 +323,7 @@ pub struct Individual {
 }
 
 /// Holds population state.
-#[derive(Clone, Deserialize, Serialize, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, PartialEq, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Population {
     /// Population individuals.
@@ -331,7 +331,7 @@ pub struct Population {
 }
 
 /// Contains extra information.
-#[derive(Clone, Deserialize, Serialize, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, PartialEq, Debug, schemars::JsonSchema)]
 pub struct Extras {
     /// A telemetry metrics.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -343,7 +343,7 @@ pub struct Extras {
 }
 
 /// A VRP solution.
-#[derive(Clone, Deserialize, Serialize, PartialEq, Debug)]
+#[derive(Clone, Deserialize, Serialize, PartialEq, Debug, schemars::JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Solution {
     /// Total statistic.
